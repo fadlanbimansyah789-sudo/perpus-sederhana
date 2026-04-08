@@ -384,6 +384,10 @@
                             <span style="color: #6b7280; font-size: 13px;">Status</span>
                             <span style="color: #10b981; font-weight: 600; font-size: 13px;">Aktif</span>
                         </div>
+                        <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f3f4f6;">
+                            <span style="color: #6b7280; font-size: 13px;">Alamat</span>
+                            <span style="color: #1f2937; font-weight: 600; font-size: 13px; text-align: right; max-width: 160px;">{{ Auth::user()->alamat ?? '-' }}</span>
+                        </div>
                         <div style="display: flex; justify-content: space-between; padding: 10px 0;">
                             <span style="color: #6b7280; font-size: 13px;">Bergabung</span>
                             <span style="color: #1f2937; font-weight: 600; font-size: 13px;">{{ Auth::user()->created_at->format('d M Y') }}</span>
@@ -405,6 +409,11 @@
                         <div class="form-group">
                             <label>Email</label>
                             <input type="email" name="email" value="{{ Auth::user()->email }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Alamat</label>
+                            <input type="text" name="alamat" value="{{ Auth::user()->alamat }}" placeholder="Masukkan alamat lengkap">
                         </div>
 
                         <div class="form-group">

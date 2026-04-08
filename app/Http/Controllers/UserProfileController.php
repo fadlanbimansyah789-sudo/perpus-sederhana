@@ -76,11 +76,13 @@ class UserProfileController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,' . $user->id,
+            'alamat' => 'nullable|string|max:500',
             'password' => 'nullable|min:6|confirmed'
         ]);
 
         $user->name = $validated['name'];
         $user->email = $validated['email'];
+        $user->alamat = $validated['alamat'] ?? $user->alamat;
 
         if (!empty($validated['password'])) {
             $user->password = Hash::make($validated['password']);

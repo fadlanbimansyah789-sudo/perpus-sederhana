@@ -848,6 +848,10 @@
             <a href="#"><i class="fab fa-instagram"></i></a>
             <a href="#"><i class="fab fa-linkedin-in"></i></a>
         </div>
+        <p style="opacity: 0.8; margin-top: 10px;">
+            <i class="fas fa-map-marker-alt" style="margin-right: 6px;"></i>
+            Jl. Perpustakaan No. 1, Kota Anda, Indonesia
+        </p>
         <p style="opacity: 0.8; margin-top: 20px;">© 2026 MyApp. All Rights Reserved.</p>
     </div>
 </footer>

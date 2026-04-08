@@ -97,6 +97,7 @@
         @csrf
         <input type="text" name="name" placeholder="Nama Lengkap" value="{{ old('name') }}" required>
         <input type="email" name="email" placeholder="Email" value="{{ old('email') }}" required>
+        <input type="text" name="alamat" placeholder="Alamat Lengkap" value="{{ old('alamat') }}" required>
         <input type="password" name="password" placeholder="Password" required>
         <input type="password" name="password_confirmation" placeholder="Konfirmasi Password" required>
         <button type="submit">Sign Up</button>
