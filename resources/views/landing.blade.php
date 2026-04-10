@@ -639,133 +639,74 @@
 <!-- LIBRARY -->
 <section class="library" id="library">
     <div class="section-header">
-        <h2>Buku Favorit Kami</h2>
-        <p>Koleksi buku pilihan yang wajib Anda baca</p>
+        <h2>Koleksi Buku Kami</h2>
+        <p>Temukan buku pilihan yang tersedia di perpustakaan kami</p>
     </div>
     <div class="books-grid">
-        <!-- Book 1 -->
+        @forelse($bukus as $buku)
+        @php
+            $gradients = [
+                'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+                'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+                'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+                'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+                'linear-gradient(135deg, #f7971e 0%, #ffd200 100%)',
+                'linear-gradient(135deg, #30cfd0 0%, #330867 100%)',
+                'linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)',
+            ];
+            $grad = $gradients[$loop->index % count($gradients)];
+            $avgRating = round($buku->averageRating(), 1);
+            $totalUlasan = $buku->ulasans->count();
+        @endphp
         <div class="book-card">
-            <div class="book-cover" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                <div class="book-icon"><i class="fas fa-book"></i></div>
-                <span class="book-badge">Bestseller</span>
+            <div class="book-cover" style="background: {{ $grad }};">
+                @if($buku->cover_image)
+                    <img src="{{ asset('storage/' . $buku->cover_image) }}" alt="{{ $buku->judul }}">
+                @else
+                    <div class="book-icon"><i class="fas fa-book"></i></div>
+                @endif
+                <span class="book-badge">{{ $buku->kategori->nama_kategori ?? 'Umum' }}</span>
             </div>
             <div class="book-info">
-                <div class="book-category">Fiction</div>
-                <h3>The Great Adventure</h3>
-                <div class="book-author">by John Smith</div>
-                <p class="book-description">Sebuah petualangan epik yang membawa Anda ke dunia fantasi yang menakjubkan.</p>
+                <div class="book-category">{{ $buku->kategori->nama_kategori ?? 'Umum' }}</div>
+                <h3>{{ $buku->judul }}</h3>
+                <div class="book-author">by {{ $buku->penulis }}</div>
+                @if($buku->deskripsi)
+                    <p class="book-description">{{ Str::limit($buku->deskripsi, 80) }}</p>
+                @endif
                 <div class="book-rating">
                     <div class="stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star-half-alt"></i>
+                        @for($i = 1; $i <= 5; $i++)
+                            @if($i <= floor($avgRating))
+                                <i class="fas fa-star"></i>
+                            @elseif($i - $avgRating < 1 && $i - $avgRating > 0)
+                                <i class="fas fa-star-half-alt"></i>
+                            @else
+                                <i class="far fa-star"></i>
+                            @endif
+                        @endfor
                     </div>
-                    <span class="rating-text">4.5 (1.2k reviews)</span>
+                    <span class="rating-text">
+                        {{ $avgRating > 0 ? $avgRating : 'Belum ada' }}
+                        {{ $totalUlasan > 0 ? '(' . $totalUlasan . ' ulasan)' : '' }}
+                    </span>
                 </div>
                 <div class="book-footer">
                     <div class="book-pages">
-                        <i class="fas fa-file-alt"></i>
-                        <span>324 halaman</span>
+                        <i class="fas fa-layer-group"></i>
+                        <span>Stok: {{ $buku->stok }}</span>
                     </div>
-                    <a href="#" class="btn-read">Baca</a>
+                    <a href="/signup" class="btn-read">Pinjam</a>
                 </div>
             </div>
         </div>
-
-        <!-- Book 2 -->
-        <div class="book-card">
-            <div class="book-cover" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
-                <div class="book-icon"><i class="fas fa-book-open"></i></div>
-                <span class="book-badge">Popular</span>
-            </div>
-            <div class="book-info">
-                <div class="book-category">Romance</div>
-                <h3>Love in Paris</h3>
-                <div class="book-author">by Emma Wilson</div>
-                <p class="book-description">Kisah cinta yang indah di kota paling romantis di dunia.</p>
-                <div class="book-rating">
-                    <div class="stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <span class="rating-text">5.0 (856 reviews)</span>
-                </div>
-                <div class="book-footer">
-                    <div class="book-pages">
-                        <i class="fas fa-file-alt"></i>
-                        <span>289 halaman</span>
-                    </div>
-                    <a href="#" class="btn-read">Baca</a>
-                </div>
-            </div>
+        @empty
+        <div style="grid-column: 1/-1; text-align:center; padding: 60px; color: #6b7280;">
+            <i class="fas fa-book" style="font-size:48px;opacity:0.3;display:block;margin-bottom:12px;"></i>
+            <p>Belum ada buku tersedia</p>
         </div>
-
-        <!-- Book 3 -->
-        <div class="book-card">
-            <div class="book-cover" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
-                <div class="book-icon"><i class="fas fa-book-reader"></i></div>
-                <span class="book-badge">New</span>
-            </div>
-            <div class="book-info">
-                <div class="book-category">Technology</div>
-                <h3>Digital Future</h3>
-                <div class="book-author">by Michael Tech</div>
-                <p class="book-description">Panduan lengkap tentang teknologi masa depan dan inovasi digital.</p>
-                <div class="book-rating">
-                    <div class="stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="far fa-star"></i>
-                    </div>
-                    <span class="rating-text">4.0 (543 reviews)</span>
-                </div>
-                <div class="book-footer">
-                    <div class="book-pages">
-                        <i class="fas fa-file-alt"></i>
-                        <span>412 halaman</span>
-                    </div>
-                    <a href="#" class="btn-read">Baca</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Book 4 -->
-        <div class="book-card">
-            <div class="book-cover" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
-                <div class="book-icon"><i class="fas fa-book"></i></div>
-                <span class="book-badge">Trending</span>
-            </div>
-            <div class="book-info">
-                <div class="book-category">Self-Help</div>
-                <h3>Mindful Living</h3>
-                <div class="book-author">by Sarah Johnson</div>
-                <p class="book-description">Temukan kebahagiaan dan kedamaian dalam kehidupan sehari-hari.</p>
-                <div class="book-rating">
-                    <div class="stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star-half-alt"></i>
-                    </div>
-                    <span class="rating-text">4.7 (2.1k reviews)</span>
-                </div>
-                <div class="book-footer">
-                    <div class="book-pages">
-                        <i class="fas fa-file-alt"></i>
-                        <span>256 halaman</span>
-                    </div>
-                    <a href="#" class="btn-read">Baca</a>
-                </div>
-            </div>
-        </div>
+        @endforelse
     </div>
 </section>
 

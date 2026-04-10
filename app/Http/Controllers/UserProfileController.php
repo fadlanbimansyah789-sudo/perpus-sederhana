@@ -123,13 +123,19 @@ class UserProfileController extends Controller
 
     public function riwayat()
     {
+        // Semua peminjaman user (aktif + dikembalikan), urutkan terbaru
         $peminjamen = Auth::user()->peminjamen()
             ->with(['buku', 'petugas'])
-            ->where('status', 'dikembalikan')
+            ->whereIn('status', ['dipinjam', 'terlambat', 'dikembalikan'])
             ->latest()
             ->get();
 
-        return view('user.riwayat', compact('peminjamen'));
+        // ID buku yang sudah diulas
+        $sudahDiulas = \App\Models\Ulasan::where('user_id', Auth::id())
+            ->pluck('buku_id')
+            ->toArray();
+
+        return view('user.riwayat', compact('peminjamen', 'sudahDiulas'));
     }
 
     public function notifikasi()

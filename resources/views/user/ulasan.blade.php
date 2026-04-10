@@ -125,12 +125,7 @@
             <div class="alert alert-error"><i class="fas fa-exclamation-circle"></i> {{ session('error') }}</div>
             @endif
 
-            <!-- Tombol Tambah Ulasan -->
-            <div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
-                <button onclick="openAddModal()" class="btn-add">
-                    <i class="fas fa-plus"></i> Tulis Ulasan
-                </button>
-            </div>
+
 
             <!-- Daftar Ulasan -->
             <div class="card">

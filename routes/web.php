@@ -11,7 +11,12 @@ use App\Http\Controllers\PeminjamanController;
 use App\Http\Controllers\UlasanController;
 
 Route::get('/', function () {
-    return view('landing');
+    $bukus = \App\Models\Buku::with(['kategori', 'ulasans'])
+        ->where('stok', '>', 0)
+        ->latest()
+        ->take(8)
+        ->get();
+    return view('landing', compact('bukus'));
 });
 
 // About Page
